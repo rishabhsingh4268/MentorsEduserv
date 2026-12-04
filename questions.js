@@ -26,5 +26,11 @@ const BANK=[
 {s:"Maths",q:"Square root of 144 is?",o:["10","11","12","14"],a:2},
 {s:"Maths",q:"20% of 250 is?",o:["25","40","50","60"],a:2},
 {s:"Maths",q:"If x + 7 = 15, then x = ?",o:["6","7","8","9"],a:2},
-{s:"Maths",q:"Area of a rectangle 8 cm × 5 cm is?",o:["13 cm²","26 cm²","40 cm²","80 cm²"],a:2}
+{s:"Maths",q:"Area of a rectangle 8 cm × 5 cm is?",o:["13 cm²","26 cm²","40 cm²","80 cm²"],a:2},
+{s:"English",q:"Choose the correct plural of ‘child’.",o:["Childs","Children","Childes","Childrens"],a:1},
+{s:"English",q:"Choose the synonym of ‘rapid’.",o:["Slow","Quick","Weak","Late"],a:1},
+{s:"English",q:"Fill in the blank: She ___ to school every day.",o:["go","going","goes","gone"],a:2},
+{s:"English",q:"The antonym of ‘brave’ is?",o:["Bold","Fearless","Cowardly","Strong"],a:2},
+{s:"English",q:"Which sentence is correct?",o:["He don’t like tea.","He doesn’t like tea.","He not like tea.","He didn’t likes tea."],a:1},
+{s:"English",q:"‘A piece of cake’ is an idiom meaning?",o:["Something very easy","A sweet dish","A small amount","A birthday"],a:0}
 ];

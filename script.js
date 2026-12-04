@@ -1,4 +1,4 @@
-const SUBJ=["Physics","Chemistry","Biology","Maths"],PER=5,MINS=30;
+const SUBJ=["Physics","Chemistry","Biology","Maths","English"],PER=5,MINS=40;
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -45,13 +45,13 @@ $("subm").onclick=()=>{if(!armed){armed=true;const un=ans.filter(a=>a<0).length;
 function finish(){
  clearInterval(tick);
  const by={};SUBJ.forEach(s=>by[s]=0);let marks=0,right=0,wrong=0,skip=0;
- T.forEach((q,k)=>{if(ans[k]<0){skip++}else if(ans[k]===q.a){right++;marks+=5;by[q.s]+=5}else{wrong++;marks-=2;by[q.s]-=2}});
- const total=T.length*5,sc=Math.max(0,marks),pct=total?sc/total*100:0,sch=Math.round(pct/2*10)/10;
+ T.forEach((q,k)=>{if(ans[k]<0){skip++}else if(ans[k]===q.a){right++;marks+=4;by[q.s]+=4}else{wrong++;marks-=1;by[q.s]-=1}});
+ const total=T.length*4,sc=Math.max(0,marks),pct=total?sc/total*100:0,sch=Math.round(pct/2*10)/10;
  store.set("metre:"+stu.ph,JSON.stringify({name:stu.name,marks,total,right,wrong,skip,sch}));
  $("cong").textContent=(pct>=40?"🎉 Congratulations, ":"Well tried, ")+stu.name+"!";
  $("msg").textContent=pct>=80?"Outstanding performance – a true topper!":pct>=40?"Great effort – you’ve earned a scholarship!":"Good attempt – keep practising and you’ll go higher.";
  $("score").textContent=marks+" / "+total;$("pct").textContent="You scored "+pct.toFixed(0)+"% · "+right+" correct, "+wrong+" wrong, "+skip+" unanswered";
  $("sch").textContent=sch+"%";$("schmsg").textContent="scholarship on Mentors Eduserv course fees";
- $("stats").innerHTML=SUBJ.map(s=>"<div>"+s+"<b>"+by[s]+" / "+PER*5+"</b></div>").join("");
+ $("stats").innerHTML=SUBJ.map(s=>"<div>"+s+"<b>"+by[s]+" / "+PER*4+"</b></div>").join("");
  show(3);
 }
